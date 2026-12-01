@@ -10,10 +10,10 @@ from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..database import get_db
-from ..models import Batch, Report, ReportContact, ReportMedia, School
+from ..models import AuditLog, Batch, Report, ReportContact, ReportMedia, School, UserAccount
 from ..schemas import ReportCreate, ReportOut
 from ..services.rule_engine import evaluate_report_cluster
-from ..services.security import encrypt_contact
+from ..services.security import decrypt_contact, encrypt_contact, require_roles
 
 router = APIRouter(prefix="/v1", tags=["Public Reports"])
 
@@ -144,3 +144,31 @@ async def upload_report_media(
     db.add(media)
     db.commit()
     return {"id": media.id, "object_key": media.object_key}
+
+
+@router.get("/reports/{report_id}/contact")
+def get_report_contact(
+    report_id: str,
+    db: Session = Depends(get_db),
+    user: UserAccount = Depends(require_roles("supervisor", "admin", always_enforce=True)),
+):
+    contact = db.query(ReportContact).filter(ReportContact.report_id == report_id).first()
+    if not contact:
+        raise HTTPException(status_code=404, detail="Kontak pelapor tidak tersedia")
+
+    db.add(
+        AuditLog(
+            actor_id=user.id,
+            action="VIEW_REPORT_CONTACT",
+            entity="report_contact",
+            entity_id=report_id,
+            meta={"role": user.role},
+        )
+    )
+    db.commit()
+
+    return {
+        "report_id": report_id,
+        "contact": decrypt_contact(contact.contact_enc),
+        "consent_at": contact.consent_at,
+    }
