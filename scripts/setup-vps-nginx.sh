@@ -23,6 +23,7 @@ if ss -tulpn 2>/dev/null | grep -q ':80 ' || systemctl is-active --quiet nginx; 
   cat > "$REPO_DIR/docker-compose.nginx.yml" <<EOF
 services:
   api:
+    ports: !reset []
     environment:
       CORS_ORIGINS: https://${DOMAIN}
     restart: unless-stopped
@@ -31,10 +32,13 @@ services:
       - "127.0.0.1:8088:80"
     restart: unless-stopped
   db:
+    ports: !reset []
     restart: unless-stopped
   redis:
+    ports: !reset []
     restart: unless-stopped
   minio:
+    ports: !reset []
     restart: unless-stopped
 EOF
 
