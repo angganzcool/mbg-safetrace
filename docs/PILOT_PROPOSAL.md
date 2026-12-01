@@ -66,4 +66,4 @@ Selama 30 hari pilot, evaluasi dilakukan secara objektif melalui empat metrik be
 
 ---
 
-*Tertarik menjalankan pilot di wilayah atau SPPG Anda? Hubungi pengembang melalui halaman [GitHub Repository](https://github.com/angganzcool/mbg-safetrace).*
+*Tertarik menjalankan pilot di wilayah atau SPPG Anda? Hubungi inisiator proyek, **Anggan Wicaksono**, melalui [LinkedIn](https://www.linkedin.com/in/anggan/) atau halaman [GitHub Repository](https://github.com/angganzcool/mbg-safetrace).*

@@ -153,10 +153,9 @@ docker compose up -d --build
 ## Kontak & Kolaborasi
 
 Tertarik melakukan **pilot di SPPG/pemda**, kolaborasi riset, atau kemitraan investasi?
+- **Pengembang / Inisiator:** Anggan Wicaksono — [LinkedIn](https://www.linkedin.com/in/anggan/) · [GitHub (@angganzcool)](https://github.com/angganzcool)
 - **Live Demo:** [https://mbg.humblee.shop](https://mbg.humblee.shop)
-- **GitHub Pengembang:** [@angganzcool](https://github.com/angganzcool)
 - **Diskusi & Masukan Teknis:** [GitHub Issues](https://github.com/angganzcool/mbg-safetrace/issues)
-- **Kontak Langsung (Email / WhatsApp Business / LinkedIn):** *Silakan tambahkan tautan kontak resmi Anda di bagian ini.*
 
 ---
 

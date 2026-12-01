@@ -1251,6 +1251,15 @@ export default function App() {
               className="font-semibold text-emerald-700 underline"
             >
               GitHub Repository
+            </a>{' '}
+            ·{' '}
+            <a
+              href="https://www.linkedin.com/in/anggan/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-emerald-700 underline"
+            >
+              Kontak (Anggan Wicaksono)
             </a>
           </p>
         </div>
