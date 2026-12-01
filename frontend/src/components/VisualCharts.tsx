@@ -153,6 +153,7 @@ export function TemperatureChainChart({
           const x = toX(i);
           const y = toY(temp);
           const isUnsafe = holdingType === 'cold' ? temp > threshold : temp < threshold;
+          const labelY = isUnsafe ? Math.min(height - padY - 6, y + 18) : y - 11;
           return (
             <g key={p.id}>
               <circle
@@ -165,8 +166,11 @@ export function TemperatureChainChart({
               />
               <text
                 x={x}
-                y={y - 11}
+                y={labelY}
                 textAnchor="middle"
+                stroke="#ffffff"
+                strokeWidth="3.5"
+                paintOrder="stroke"
                 className={`text-[11px] font-bold ${isUnsafe ? 'fill-red-600' : 'fill-emerald-700'}`}
               >
                 {temp.toFixed(1)}°C

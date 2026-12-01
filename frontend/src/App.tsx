@@ -305,7 +305,10 @@ export default function App() {
             ].map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
-                onClick={() => setTab(id as Tab)}
+                onClick={() => {
+                  setTab(id as Tab);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
                   tab === id
                     ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
@@ -1139,12 +1142,16 @@ export default function App() {
 
                     <div>
                       <label className="block text-xs font-semibold text-slate-700">Foto Makanan / Kemasan (Opsional)</label>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => setRepFile(e.target.files?.[0] || null)}
-                        className="mt-1 block w-full text-xs text-slate-600"
-                      />
+                      <label className="mt-1 inline-flex w-full cursor-pointer items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-slate-700 transition hover:border-emerald-400">
+                        <Camera className="h-4 w-4 text-emerald-600" />
+                        <span>{repFile ? repFile.name : 'Pilih atau ambil foto makanan / kemasan'}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => setRepFile(e.target.files?.[0] || null)}
+                          className="hidden"
+                        />
+                      </label>
                     </div>
 
                     <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
