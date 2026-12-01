@@ -1,3 +1,11 @@
+export interface UserInfo {
+  id: string;
+  name: string;
+  role: 'kitchen_staff' | 'driver' | 'school_receiver' | 'sppg_manager' | 'supervisor' | 'admin';
+  sppg_id?: string | null;
+  region_scope?: string | null;
+}
+
 export interface SPPG {
   id: string;
   code: string;

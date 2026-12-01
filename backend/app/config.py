@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     CONTACT_ENCRYPTION_KEY: str = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
     UPLOAD_DIR: str = str(Path(__file__).resolve().parent.parent / "uploads")
     CORS_ORIGINS: str = "*"
+    TELEGRAM_BOT_TOKEN: str = ""
+    TELEGRAM_CHAT_ID: str = ""
+    ALERT_WEBHOOK_URL: str = ""
 
     class Config:
         env_file = ".env"

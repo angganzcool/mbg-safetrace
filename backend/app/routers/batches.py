@@ -1,12 +1,14 @@
 import io
 import uuid
 from datetime import date, datetime, timezone
+from pathlib import Path
 from typing import Optional
 
 import qrcode
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile
 from sqlalchemy.orm import Session
 
+from ..config import settings
 from ..database import get_db
 from ..models import (
     AuditLog,
@@ -142,6 +144,25 @@ def get_batch_qr_image(batch_id: str, db: Session = Depends(get_db)):
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return Response(content=buf.getvalue(), media_type="image/png")
+
+
+@router.post("/batches/{batch_id}/events/media", status_code=201)
+async def upload_batch_event_photo(
+    batch_id: str,
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    batch = db.query(Batch).filter(Batch.id == batch_id).first()
+    if not batch:
+        raise HTTPException(status_code=404, detail="Batch tidak ditemukan")
+
+    upload_root = Path(settings.UPLOAD_DIR)
+    upload_root.mkdir(parents=True, exist_ok=True)
+    ext = Path(file.filename or "evidence.jpg").suffix or ".jpg"
+    filename = f"batch_{batch_id[:8]}_{uuid.uuid4().hex[:8]}{ext}"
+    dest = upload_root / filename
+    dest.write_bytes(await file.read())
+    return {"photo_key": f"/uploads/{filename}"}
 
 
 @router.post("/batches/{batch_id}/events", response_model=BatchOut, status_code=201)

@@ -123,3 +123,25 @@ def test_public_reports_trigger_cluster_alert(client: TestClient):
     )
     assert patch_res.status_code == 200
     assert patch_res.json()["status"] == "investigating"
+
+
+def test_auth_login_and_batch_photo_upload(client: TestClient):
+    login_res = client.post(
+        "/v1/auth/login",
+        json={"phone": "081200000000", "password": "admin123"},
+    )
+    assert login_res.status_code == 200
+    token = login_res.json()["access_token"]
+    assert login_res.json()["user"]["role"] == "admin"
+
+    me_res = client.get("/v1/auth/me", headers={"Authorization": f"Bearer {token}"})
+    assert me_res.status_code == 200
+    assert me_res.json()["role"] == "admin"
+
+    batch_id = client.get("/v1/batches").json()[0]["id"]
+    upload_res = client.post(
+        f"/v1/batches/{batch_id}/events/media",
+        files={"file": ("termometer.jpg", b"fake-jpeg-bytes", "image/jpeg")},
+    )
+    assert upload_res.status_code == 201
+    assert upload_res.json()["photo_key"].startswith("/uploads/batch_")

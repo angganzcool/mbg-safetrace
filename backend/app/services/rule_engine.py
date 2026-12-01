@@ -2,7 +2,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Optional
 from sqlalchemy.orm import Session
 
-from ..models import Alert, Batch, BatchEvent, MenuItem, Report, Rule
+from ..models import Alert, Batch, BatchEvent, MenuItem, Report, Rule, SPPG
+from .notifier import dispatch_alert_notification
 
 
 def _as_utc(dt: datetime) -> datetime:
@@ -48,6 +49,8 @@ def _create_alert_if_new(
         status="open",
     )
     db.add(alert)
+    sppg = db.query(SPPG).filter(SPPG.id == sppg_id).first() if sppg_id else None
+    dispatch_alert_notification(alert, sppg.name if sppg else None)
     return alert
 
 
