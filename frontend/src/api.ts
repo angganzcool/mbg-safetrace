@@ -1,3 +1,5 @@
+import { compressImage } from './utils/imageCompress';
+
 const TOKEN_KEY = 'mbg_safetrace_token';
 
 export function getToken(): string | null {
@@ -39,6 +41,8 @@ export const api = {
     req<import('./types').School[]>(sppgId ? `/v1/schools?sppg_id=${sppgId}` : '/v1/schools'),
   getMenus: () => req<import('./types').MenuItem[]>('/v1/menu-items'),
   getBatches: () => req<import('./types').Batch[]>('/v1/batches'),
+  getBatchByQr: (qrCode: string) =>
+    req<import('./types').Batch>(`/v1/batches/qr/${encodeURIComponent(qrCode)}`),
   createBatch: (data: {
     sppg_id: string;
     menu_item_id?: string;
@@ -61,8 +65,9 @@ export const api = {
       body: JSON.stringify(data),
     }),
   uploadBatchEventPhoto: async (batchId: string, file: File): Promise<{ photo_key: string }> => {
+    const compressed = await compressImage(file);
     const fd = new FormData();
-    fd.append('file', file);
+    fd.append('file', compressed);
     const token = getToken();
     const res = await fetch(`/v1/batches/${batchId}/events/media`, {
       method: 'POST',
@@ -89,8 +94,9 @@ export const api = {
     consent_given: boolean;
   }) => req<{ id: string }>('/v1/reports', { method: 'POST', body: JSON.stringify(data) }),
   uploadReportPhoto: async (reportId: string, file: File) => {
+    const compressed = await compressImage(file);
     const fd = new FormData();
-    fd.append('file', file);
+    fd.append('file', compressed);
     const res = await fetch(`/v1/reports/${reportId}/media`, { method: 'POST', body: fd });
     if (!res.ok) throw new Error('Gagal mengunggah foto');
     return res.json();

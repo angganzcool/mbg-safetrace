@@ -21,6 +21,7 @@ import {
   Camera,
 } from 'lucide-react';
 import { api, getToken, setToken } from './api';
+import { QrScannerModal } from './components/QrScannerModal';
 import { ComplianceGauge, TemperatureChainChart } from './components/VisualCharts';
 import type { AlertItem, Batch, MenuItem, OverviewData, RuleItem, SPPG, School, UserInfo } from './types';
 
@@ -65,6 +66,7 @@ export default function App() {
   // Auth state
   const [user, setUser] = useState<UserInfo | null>(null);
   const [showLogin, setShowLogin] = useState(false);
+  const [showQrScanner, setShowQrScanner] = useState(false);
   const [loginPhone, setLoginPhone] = useState('081200000000');
   const [loginPassword, setLoginPassword] = useState('admin123');
 
@@ -152,6 +154,19 @@ export default function App() {
     setToken(null);
     setUser(null);
     notify('Keluar dari sesi akun');
+  };
+
+  const handleQrDetected = async (qrCode: string) => {
+    setShowQrScanner(false);
+    try {
+      const found = await api.getBatchByQr(qrCode);
+      setSelectedBatchId(found.id);
+      setTab('batches');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      notify(`Batch ${found.qr_code} ditemukan`);
+    } catch (err) {
+      notify(err instanceof Error ? err.message : `QR ${qrCode} tidak ditemukan`);
+    }
   };
 
   const handleCreateBatch = async (e: React.FormEvent) => {
@@ -354,6 +369,13 @@ export default function App() {
           <Sparkles className="h-4 w-4 text-emerald-400" />
           {toast}
         </div>
+      )}
+
+      {showQrScanner && (
+        <QrScannerModal
+          onDetected={handleQrDetected}
+          onClose={() => setShowQrScanner(false)}
+        />
       )}
 
       {showLogin && (
@@ -721,6 +743,14 @@ export default function App() {
               <div className="animate-fade-up grid gap-6 lg:grid-cols-12">
                 {/* Left column */}
                 <div className="space-y-6 lg:col-span-5">
+                  <button
+                    type="button"
+                    onClick={() => setShowQrScanner(true)}
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-50/70 px-4 py-3.5 text-sm font-bold text-emerald-800 shadow-xs transition hover:bg-emerald-100/80"
+                  >
+                    <Camera className="h-5 w-5 text-emerald-600" />
+                    Scan QR Ompreng via Kamera / Cari Kode
+                  </button>
                   <form
                     onSubmit={handleCreateBatch}
                     className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
