@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import Alert, Batch, Report, Rule, SPPG
 from ..schemas import AlertOut, AlertUpdate, RuleOut, RuleUpdate
+from ..services.security import require_roles
 
 router = APIRouter(prefix="/v1", tags=["Alerts, Dashboard & Rules"])
 
@@ -49,6 +50,7 @@ def update_alert(
     alert_id: str,
     payload: AlertUpdate,
     db: Session = Depends(get_db),
+    _user=Depends(require_roles("supervisor", "sppg_manager", "admin")),
 ):
     alert = db.query(Alert).filter(Alert.id == alert_id).first()
     if not alert:
@@ -144,7 +146,12 @@ def list_rules(db: Session = Depends(get_db)):
 
 
 @router.put("/rules/{code}", response_model=RuleOut)
-def update_rule(code: str, payload: RuleUpdate, db: Session = Depends(get_db)):
+def update_rule(
+    code: str,
+    payload: RuleUpdate,
+    db: Session = Depends(get_db),
+    _user=Depends(require_roles("admin")),
+):
     rule = db.query(Rule).filter(Rule.code == code).first()
     if not rule:
         raise HTTPException(status_code=404, detail="Aturan tidak ditemukan")

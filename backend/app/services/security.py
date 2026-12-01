@@ -81,6 +81,28 @@ def get_current_user(
     return user
 
 
+def require_roles(*allowed_roles: str, always_enforce: bool = False):
+    """Enforce JWT + role check when REQUIRE_AUTH is enabled or always_enforce=True."""
+    def _dep(
+        user: Optional[UserAccount] = Depends(get_current_user_optional),
+    ) -> Optional[UserAccount]:
+        if not settings.REQUIRE_AUTH and not always_enforce:
+            return user
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Autentikasi diperlukan",
+            )
+        if allowed_roles and user.role not in allowed_roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Peran tidak memiliki izin untuk aksi ini",
+            )
+        return user
+
+    return _dep
+
+
 def compute_event_hash(
     *,
     batch_id: str,

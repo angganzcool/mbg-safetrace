@@ -33,6 +33,7 @@ from ..services.rule_engine import evaluate_batch_rules
 from ..services.security import (
     compute_event_hash,
     get_current_user_optional,
+    require_roles,
     verify_event_chain,
 )
 
@@ -80,7 +81,9 @@ def list_batches(
 def create_batch(
     payload: BatchCreate,
     db: Session = Depends(get_db),
-    user: Optional[UserAccount] = Depends(get_current_user_optional),
+    user: Optional[UserAccount] = Depends(
+        require_roles("kitchen_staff", "sppg_manager", "admin")
+    ),
 ):
     sppg = db.query(SPPG).filter(SPPG.id == payload.sppg_id).first()
     if not sppg:
@@ -151,6 +154,9 @@ async def upload_batch_event_photo(
     batch_id: str,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
+    _user: Optional[UserAccount] = Depends(
+        require_roles("kitchen_staff", "driver", "school_receiver", "sppg_manager", "admin")
+    ),
 ):
     batch = db.query(Batch).filter(Batch.id == batch_id).first()
     if not batch:
@@ -170,7 +176,9 @@ def add_batch_event(
     batch_id: str,
     payload: BatchEventCreate,
     db: Session = Depends(get_db),
-    user: Optional[UserAccount] = Depends(get_current_user_optional),
+    user: Optional[UserAccount] = Depends(
+        require_roles("kitchen_staff", "driver", "school_receiver", "sppg_manager", "admin")
+    ),
 ):
     batch = db.query(Batch).filter(Batch.id == batch_id).first()
     if not batch:

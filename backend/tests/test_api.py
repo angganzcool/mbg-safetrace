@@ -145,3 +145,72 @@ def test_auth_login_and_batch_photo_upload(client: TestClient):
     )
     assert upload_res.status_code == 201
     assert upload_res.json()["photo_key"].startswith("/uploads/batch_")
+
+
+def test_contact_decryption_audit_and_strict_rbac(client: TestClient, monkeypatch):
+    from app.config import settings
+
+    sppg_id = client.get("/v1/sppg").json()[0]["id"]
+    rep = client.post(
+        "/v1/reports",
+        json={
+            "sppg_id": sppg_id,
+            "symptoms": ["mual"],
+            "affected_est": 1,
+            "contact": "081999888777",
+            "consent_given": True,
+        },
+    ).json()
+    report_id = rep["id"]
+
+    # Unauthenticated access to reporter contact is always denied
+    assert client.get(f"/v1/reports/{report_id}/contact").status_code == 401
+
+    # Kitchen staff is forbidden (403)
+    staff_token = client.post(
+        "/v1/auth/login",
+        json={"phone": "081200000001", "password": "demo123"},
+    ).json()["access_token"]
+    assert (
+        client.get(
+            f"/v1/reports/{report_id}/contact",
+            headers={"Authorization": f"Bearer {staff_token}"},
+        ).status_code
+        == 403
+    )
+
+    # Supervisor can decrypt contact (and access is audited)
+    sup_token = client.post(
+        "/v1/auth/login",
+        json={"phone": "081200000002", "password": "demo123"},
+    ).json()["access_token"]
+    ok = client.get(
+        f"/v1/reports/{report_id}/contact",
+        headers={"Authorization": f"Bearer {sup_token}"},
+    )
+    assert ok.status_code == 200
+    assert ok.json()["contact"] == "081999888777"
+
+    # When REQUIRE_AUTH=True, rule updates require admin role
+    monkeypatch.setattr(settings, "REQUIRE_AUTH", True)
+    assert client.put("/v1/rules/HOT_HOLD_TEMP", json={"enabled": True}).status_code == 401
+    assert (
+        client.put(
+            "/v1/rules/HOT_HOLD_TEMP",
+            json={"enabled": True},
+            headers={"Authorization": f"Bearer {sup_token}"},
+        ).status_code
+        == 403
+    )
+    admin_token = client.post(
+        "/v1/auth/login",
+        json={"phone": "081200000000", "password": "admin123"},
+    ).json()["access_token"]
+    assert (
+        client.put(
+            "/v1/rules/HOT_HOLD_TEMP",
+            json={"enabled": True},
+            headers={"Authorization": f"Bearer {admin_token}"},
+        ).status_code
+        == 200
+    )
