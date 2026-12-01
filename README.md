@@ -8,6 +8,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-mbg.humblee.shop-10b981?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mbg.humblee.shop)
 [![HTTPS Secured](https://img.shields.io/badge/HTTPS-Let's%20Encrypt%20TLS-059669?style=for-the-badge&logo=letsencrypt&logoColor=white)](Caddyfile)
+[![Release](https://img.shields.io/github/v/release/angganzcool/mbg-safetrace?include_prereleases&style=for-the-badge&color=0f766e)](https://github.com/angganzcool/mbg-safetrace/releases)
 [![Proposal Pilot](https://img.shields.io/badge/Proposal%20Pilot-30%20Hari%20(3--5%20SPPG)-0f172a?style=for-the-badge)](docs/PILOT_PROPOSAL.md)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-emerald.svg)](LICENSE)
