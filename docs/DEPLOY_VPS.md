@@ -26,7 +26,13 @@ Minimal ubah:
 - `JWT_SECRET`
 - `CONTACT_ENCRYPTION_KEY`
 
-## 3. Jalankan Stack Produksi
+## 3. Jalankan Stack Produksi (Otomatis Deteksi Nginx / Caddy)
+Jika VPS Anda sudah memiliki Nginx aktif (atau masih kosong), cukup jalankan script otomatis berikut:
+```bash
+bash scripts/setup-vps-nginx.sh mbg.humblee.shop
+```
+
+Atau jika ingin menjalankan mode Caddy secara manual (ketika port 80/443 kosong):
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 ```
