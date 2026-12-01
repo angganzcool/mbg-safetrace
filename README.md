@@ -6,6 +6,8 @@
 
 **Platform Pelacakan Keamanan Pangan (*Batch Traceability*) & Deteksi Dini Klaster Keluhan untuk Program Makan Bergizi Gratis (MBG)**
 
+🌐 **Demo / Deployment Target:** `https://mbg.humblee.shop`
+
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-emerald.svg)](LICENSE)
 [![CI](https://github.com/angganzcool/mbg-safetrace/actions/workflows/ci.yml/badge.svg)](https://github.com/angganzcool/mbg-safetrace/actions/workflows/ci.yml)
 [![Backend: FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](backend/app/main.py)
@@ -63,6 +65,7 @@ Kasus keracunan pangan pada program MBG berulang kali terjadi akibat celah penga
 
 - [Dokumen Arsitektur Lengkap & Diagram Mermaid](docs/ARCHITECTURE.md)
 - [Skema Database PostgreSQL (Append-Only Trigger & Enkripsi Kontak)](db/schema.sql)
+- [Panduan Deploy VPS + HTTPS (`mbg.humblee.shop`)](docs/DEPLOY_VPS.md)
 
 | Lapisan | Teknologi |
 |---|---|

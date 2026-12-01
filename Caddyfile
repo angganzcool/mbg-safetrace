@@ -1,0 +1,4 @@
+mbg.humblee.shop {
+    encode gzip
+    reverse_proxy web:80
+}
