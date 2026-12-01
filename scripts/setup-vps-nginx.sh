@@ -28,7 +28,7 @@ services:
       CORS_ORIGINS: https://${DOMAIN}
     restart: unless-stopped
   web:
-    ports: !reset
+    ports: !override
       - "127.0.0.1:8088:80"
     restart: unless-stopped
   db:
