@@ -1,1 +1,62 @@
 @import "tailwindcss";
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes scanLine {
+  0% {
+    top: 8%;
+    opacity: 0.25;
+  }
+  50% {
+    top: 86%;
+    opacity: 0.95;
+  }
+  100% {
+    top: 8%;
+    opacity: 0.25;
+  }
+}
+
+@keyframes drawPath {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-scan {
+  animation: scanLine 2.4s ease-in-out infinite;
+}
+
+.animate-draw {
+  stroke-dasharray: 600;
+  animation: drawPath 1.2s ease-out forwards;
+}
