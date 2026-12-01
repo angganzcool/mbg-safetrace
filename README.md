@@ -155,7 +155,10 @@ docker compose up -d --build
 Tertarik melakukan **pilot di SPPG/pemda**, kolaborasi riset, atau kemitraan investasi?
 - **Pengembang / Inisiator:** Anggan Wicaksono — [LinkedIn](https://www.linkedin.com/in/anggan/) · [GitHub (@angganzcool)](https://github.com/angganzcool)
 - **Live Demo:** [https://mbg.humblee.shop](https://mbg.humblee.shop)
-- **Diskusi & Masukan Teknis:** [GitHub Issues](https://github.com/angganzcool/mbg-safetrace/issues)
+- **Forum Diskusi & Tanya Jawab:** [GitHub Discussions](https://github.com/angganzcool/mbg-safetrace/discussions)
+- **Laporan Bug & Masukan Teknis:** [GitHub Issues](https://github.com/angganzcool/mbg-safetrace/issues)
+
+> ⭐ Jika proyek ini bermanfaat untuk ekosistem keamanan pangan MBG di Indonesia, silakan berikan **Star** di kanan atas repositori ini atau ajukan pertanyaan di **Discussions**.
 
 ---
 
