@@ -6,7 +6,8 @@
 
 **Platform Pelacakan Keamanan Pangan (*Batch Traceability*) & Deteksi Dini Klaster Keluhan untuk Program Makan Bergizi Gratis (MBG)**
 
-🌐 **Demo / Deployment Target:** `https://mbg.humblee.shop`
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-mbg.humblee.shop-10b981?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mbg.humblee.shop)
+[![HTTPS Secured](https://img.shields.io/badge/HTTPS-Let's%20Encrypt%20TLS-059669?style=for-the-badge&logo=letsencrypt&logoColor=white)](Caddyfile)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-emerald.svg)](LICENSE)
 [![CI](https://github.com/angganzcool/mbg-safetrace/actions/workflows/ci.yml/badge.svg)](https://github.com/angganzcool/mbg-safetrace/actions/workflows/ci.yml)
@@ -105,6 +106,21 @@ cp .env.example .env
 docker compose up -d
 # PostgreSQL otomatis memuat db/schema.sql saat inisialisasi pertama
 ```
+
+---
+
+## Keamanan, Privasi & Integritas Data
+
+- **HTTPS / TLS Otomatis:** Reverse proxy Caddy menerbitkan sertifikat Let's Encrypt + header keamanan (`HSTS`, `X-Frame-Options`, `nosniff`).
+- **Log Audit Tahan-Ubah:** Setiap event batch dirangkai dengan hash **SHA-256** (`prev_hash` → `hash`) secara *append-only* tanpa perlu blockchain.
+- **Kepatuhan Privasi (UU PDP No. 27/2022):** Tidak menyimpan nama anak; kontak pelapor dienkripsi menggunakan **Fernet** dan dipisah pada tabel `report_contact`.
+- **Akun Demo RBAC (di tombol *Login Petugas*):**
+
+| Peran | No. HP | Kata Sandi |
+|---|---|---|
+| **Admin** | `081200000000` | `admin123` |
+| **Pengawas KPPG / Dinkes** | `081200000002` | `demo123` |
+| **Petugas Dapur SPPG** | `081200000001` | `demo123` |
 
 ---
 
