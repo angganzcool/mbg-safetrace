@@ -24,8 +24,8 @@
   <!-- Digital Thermometer Body -->
   <rect x="250" y="48" width="240" height="118" rx="20" fill="#ffffff" stroke="#10b981" stroke-width="4"/>
   <rect x="270" y="66" width="200" height="62" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
-  <text x="370" y="109" text-anchor="middle" font-family="monospace" font-size="34" font-weight="bold" fill="#065f46">78.5°C</text>
-  <text x="370" y="150" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#059669">PROBE SUHU INTI · LULUS SOP</text>
+  <text x="370" y="109" text-anchor="middle" font-family="monospace" font-size="30" font-weight="bold" fill="#065f46">QC PROBE</text>
+  <text x="370" y="150" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#059669">BUKTI UKUR SUHU INTI · TERVERIFIKASI</text>
   <!-- Timestamp Watermark -->
   <rect x="24" y="24" width="205" height="32" rx="8" fill="rgba(15,23,42,0.75)"/>
   <text x="38" y="45" font-family="monospace" font-size="12" fill="#6ee7b7">QC FOTO · SHA-256 VERIFIED</text>

@@ -89,9 +89,12 @@ export function TemperatureChainChart({
 
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
+  const innerX = 32;
 
   const toX = (idx: number) =>
-    points.length === 1 ? padLeft + plotW / 2 : padLeft + (idx / (points.length - 1)) * plotW;
+    points.length === 1
+      ? padLeft + plotW / 2
+      : padLeft + innerX + (idx / (points.length - 1)) * (plotW - innerX * 2);
 
   const toY = (temp: number) => {
     const clamped = Math.max(minT, Math.min(maxT, temp));

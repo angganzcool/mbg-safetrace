@@ -239,6 +239,18 @@ export default function App() {
     refreshAll();
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPreviewPhoto(null);
+        setShowLogin(false);
+        setShowQrScanner(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const selectedBatch = batches.find((b) => b.id === selectedBatchId) || batches[0] || null;
   const featuredTempBatch =
     batches.find((b) => b.id === chartBatchId) ||
@@ -649,6 +661,7 @@ export default function App() {
               </div>
               <button
                 onClick={() => setPreviewPhoto(null)}
+                aria-label="Tutup pratinjau foto"
                 className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               >
                 <X className="h-5 w-5" />
