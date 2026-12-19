@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="20" fill="url(#bg2)"/>
+  <!-- Sealed Stainless Container -->
+  <rect x="95" y="110" width="450" height="235" rx="26" fill="url(#lid)" stroke="#e2e8f0" stroke-width="5"/>
+  <rect x="118" y="132" width="404" height="191" rx="18" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Safety Seal Strip -->
+  <rect x="285" y="96" width="70" height="262" fill="#10b981" opacity="0.9"/>
+  <!-- QR Sticker Tag on Container -->
+  <rect x="150" y="158" width="190" height="135" rx="14" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  <rect x="168" y="176" width="64" height="64" fill="#0f172a"/>
+  <rect x="176" y="184" width="20" height="20" fill="#ffffff"/>
+  <rect x="204" y="184" width="20" height="20" fill="#10b981"/>
+  <rect x="176" y="212" width="20" height="20" fill="#10b981"/>
+  <rect x="204" y="212" width="20" height="20" fill="#ffffff"/>
+  <text x="244" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a">SEGEL BATCH</text>
+  <text x="244" y="218" font-family="monospace" font-size="11" font-weight="bold" fill="#059669">OMPRENG MBG</text>
+  <text x="244" y="236" font-family="sans-serif" font-size="10" fill="#64748b">Siap Distribusi</text>
+  <text x="168" y="272" font-family="monospace" font-size="11" font-weight="bold" fill="#334155">HIGIENIS &amp; TERSEGEL</text>
+  <!-- Timestamp Watermark -->
+  <rect x="24" y="24" width="225" height="32" rx="8" fill="rgba(15,23,42,0.75)"/>
+  <text x="38" y="45" font-family="monospace" font-size="12" fill="#6ee7b7">BUKTI KEMAS · APPEND-ONLY</text>
+</svg>
