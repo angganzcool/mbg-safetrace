@@ -474,7 +474,7 @@ export default function App() {
                   MBG SafeTrace
                 </span>
                 <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">
-                  v0.1.0-pilot
+                  v0.2.0-pilot
                 </span>
               </div>
               <p className="text-[11px] font-medium text-slate-500">

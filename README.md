@@ -42,21 +42,28 @@ Kasus keracunan pangan pada program MBG berulang kali terjadi akibat tiga celah 
 ## Tampilan Aplikasi Live (`https://mbg.humblee.shop`)
 
 <div align="center">
-  <img src="docs/images/ui-dashboard-hero.png" alt="Dashboard Pengawas MBG SafeTrace" width="100%" />
-  <p><em>Dashboard Pengawas: banner simulasi yang jelas, ringkasan KPI, dan akses cepat ke Pelacak QR &amp; Form Laporan Publik.</em></p>
+  <img src="docs/images/ui-dashboard-hero.png" alt="Dashboard Eksekutif MBG SafeTrace" width="100%" />
+  <p><em>Dashboard Eksekutif &amp; Mode Presentasi 4 Langkah: ringkasan KPI multi-wilayah, metrik kecepatan input, dan navigasi terpandu.</em></p>
 </div>
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/images/ui-dashboard-charts.png" alt="Compliance Gauge & Kurva Suhu" width="100%" />
+      <img src="docs/images/ui-dashboard-charts.png" alt="Indeks Kepatuhan SPPG & Telemetry Suhu" width="100%" />
       <br />
-      <sub><strong>Grafik Kepatuhan SPPG &amp; Kurva Suhu (°C)</strong> — memantau batas aman panas (≥ 60°C) dan dingin (≤ 5°C).</sub>
+      <sub><strong>Indeks Kepatuhan 3 Unit SPPG &amp; Telemetry Suhu (°C)</strong> — memantau rantai panas (≥ 60°C) dan rantai dingin (≤ 5°C).</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/images/ui-report-form.png" alt="Form Laporan Publik UU PDP" width="100%" />
+      <img src="docs/images/ui-batch-qr.png" alt="Pelacak Batch & Stiker Label QR Ompreng" width="100%" />
       <br />
-      <sub><strong>Form Laporan Publik (Tanpa Login)</strong> — kepatuhan privasi UU PDP No. 27/2022 &amp; deteksi klaster 24 jam.</sub>
+      <sub><strong>Stiker Label QR Ompreng Siap Cetak &amp; Scanner Kamera</strong> — verifikasi SHA-256 dan pratinjau foto bukti QC.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/images/ui-report-form.png" alt="Form Laporan Sekolah UU PDP" width="85%" />
+      <br />
+      <sub><strong>Form Pelaporan Keamanan Pangan Sekolah (Tanpa Login)</strong> — arsitektur privasi UU PDP No. 27/2022 &amp; deteksi klaster 24 jam.</sub>
     </td>
   </tr>
 </table>
@@ -80,13 +87,13 @@ Kasus keracunan pangan pada program MBG berulang kali terjadi akibat tiga celah 
 
 | Modul | Kemampuan yang Sudah Berjalan |
 |---|---|
-| **Pelacak Batch & QR** | Pembuatan batch, generator QR PNG, unggah foto bukti kamera, riwayat event *append-only* |
-| **Integritas Data** | Rantai hash **SHA-256** (`prev_hash` + `hash`) + verifikasi integritas otomatis |
-| **Rule Engine Dinamis** | Konfigurasi batas waktu, suhu panas/dingin, kewajiban foto, dan ambang klaster via API/UI |
-| **Pelaporan Publik** | Form tanpa login, *rate-limiting* anti-spam, unggah foto, enkripsi Fernet untuk kontak pelapor |
-| **Deteksi Klaster** | Deteksi lonjakan laporan per SPPG dalam 24 jam + penautan otomatis ke batch terkait |
-| **RBAC & Notifier** | Autentikasi JWT per peran (`kitchen_staff`, `supervisor`, `admin`) + webhook Telegram/WA |
-| **Deploy Siap VPS** | `Docker Compose` + PostgreSQL 14+ + Nginx/Caddy dengan HTTPS otomatis |
+| **Pelacak Batch & Label QR** | Registrasi batch, stiker **Label Ompreng QR siap cetak**, scanner QR kamera (`html5-qrcode`), kompresi foto otomatis di browser |
+| **Integritas Data & Bukti QC** | Rantai hash **SHA-256** (`prev_hash` + `hash`) *append-only* + modal pratinjau foto bukti termometer/segel |
+| **Telemetry & Rule Engine** | Pemantauan rantai panas (`≥ 60°C`) & rantai dingin (`≤ 5°C`), batas waktu masak-ke-saji, dan saklar aturan SOP dinamis |
+| **Pelaporan Sekolah (UU PDP)** | Form tanpa login, *rate-limiting* anti-spam, kontak terenkripsi Fernet + log audit dekripsi khusus pengawas |
+| **Deteksi Klaster 24 Jam** | Pengelompokan lonjakan laporan otomatis per SPPG + penautan langsung ke batch produksi terkait |
+| **Mode Presentasi Eksekutif** | Dock panduan presentasi interaktif 4 langkah & tombol pengisian skenario cepat untuk demo ke SPPG/pemda |
+| **RBAC, Backup & Deploy VPS** | Mode ketat JWT (`REQUIRE_AUTH`), webhook Telegram/WA, `Docker Compose` + PostgreSQL 16 + HTTPS otomatis + backup harian `.sql.gz` |
 
 ---
 
